@@ -2,13 +2,15 @@
 
 A trait and implementations for unique ID generators.
 
-![MIT License](https://img.shields.io/badge/license-mit-118811.svg)
-![Minimum Rust Version](https://img.shields.io/badge/Min%20Rust-1.40-green.svg)
+[![Apache-2.0 License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![MIT License](https://img.shields.io/badge/license-mit-118811.svg)](https://opensource.org/license/mit)
+![maintenance-status](https://img.shields.io/badge/maintenance-passively--maintained-yellowgreen.svg)
 [![crates.io](https://img.shields.io/crates/v/unique_id.svg)](https://crates.io/crates/unique_id)
-[![docs.rs](https://docs.rs/unique_id/badge.svg)](https://docs.rs/unique_id)
-![Build](https://github.com/johnstonskj/rust-unique_id/workflows/Rust/badge.svg)
-![Audit](https://github.com/johnstonskj/rust-unique_id/workflows/Security%20audit/badge.svg)
 [![GitHub stars](https://img.shields.io/github/stars/johnstonskj/rust-unique_id.svg)](https://github.com/johnstonskj/rust-unique_id/stargazers)
+
+[![Rust Workflow](https://github.com/johnstonskj/rust-unique_id/actions/workflows/rust.yml/badge.svg)](<https://github.com/johnstonskj/rust-unique_id/actions/workflows/rust.yml>)
+[![Security Audit Workflow](https://github.com/johnstonskj/rust-unique_id/actions/workflows/security-audit.yml/badge.svg)](<https://github.com/johnstonskj/rust-unique_id/actions/workflows/security-audit.yml>)
+[![docs.rs](https://docs.rs/unique_id/badge.svg)](https://docs.rs/unique_id)
 
 This crate provides four simple traits, starting with `Generator`. This will
 return successive unique identifiers, the only requirement of an identifier
