@@ -17,10 +17,10 @@ let id = gen.next_id();
 */
 
 use crate::{Generator, GeneratorFromSeed, GeneratorFromStr, GeneratorWithInvalid};
-use std::sync::{
+use core::sync::{
     atomic::{AtomicI64, Ordering},
-    LazyLock,
 };
+use std::sync::LazyLock;
 
 // ------------------------------------------------------------------------------------------------
 // Public Types

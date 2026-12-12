@@ -1,18 +1,16 @@
 [package]
 name = "unique_id"
 version = "0.1.7"
-authors = ["Simon Johnston <johnstonskj@gmail.com>"]
-edition = "2018"
 description = "Traits and implementations for unique ID generators."
 repository = "https://github.com/johnstonskj/rust-unique_id.git"
+documentation = "https://doc.rs/crate/unique_id"
 license = "MIT/Apache-2.0"
-readme = "README.md"
+edition = "2024"
 publish = true
 
 [package.metadata.docs.rs]
-# This sets the default target to `x86_64-unknown-linux-gnu`
-# and only builds that target for documentation.
-targets = ["x86_64-unknown-linux-gnu"]
+all-features = true
+targets = []
 
 [features]
 default = ["random", "sequence", "string"]
@@ -22,7 +20,7 @@ string = ["dep:blob-uuid"]
 
 [dependencies]
 blob-uuid = { version = "0.5.0", optional = true }
-uuid = { version = "1.17.0", features = ["v4"], optional = true }
+uuid = { version = "1.17.0", default-features = false, features = ["v4"], optional = true }
 
 [dev-dependencies]
 criterion = "0.8.2"
@@ -30,3 +28,40 @@ criterion = "0.8.2"
 [[bench]]
 name = "compare"
 harness = false
+
+[lints.rust]
+absolute_paths_not_starting_with_crate = "warn"
+anonymous_parameters = "deny"
+bare_trait_objects = "deny"
+deref_nullptr = "deny"
+drop_bounds = "deny"
+dyn_drop = "deny"
+elided_lifetimes_in_paths = "warn"
+ellipsis_inclusive_range_patterns = "deny"
+explicit_outlives_requirements = "warn"
+exported_private_dependencies = "deny"
+future_incompatible = { level = "warn", priority = -1 }
+macro_use_extern_crate = "warn"
+missing_debug_implementations = "warn"
+nonstandard_style = { level = "warn", priority = -1 }
+noop_method_call = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+rust_2021_compatibility = { level = "warn", priority = -1 }
+rust_2021_prelude_collisions = "warn"
+semicolon_in_expressions_from_macros = "warn"
+single_use_lifetimes = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unexpected_cfgs = "deny"
+unreachable_pub = "deny"
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+unused = { level = "warn", priority = -1 }
+
+[lints.rustdoc]
+all = "warn"
+missing_crate_level_docs = "warn"
+broken_intra_doc_links = "warn"
+
+[lints.clippy]
+all = "warn"

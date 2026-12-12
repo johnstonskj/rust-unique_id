@@ -1,48 +1,28 @@
-/*!
-A trait and implementations for unique ID generators.
+//! 
+//! A trait and implementations for unique ID generators.
+//! 
+//! This crate provides a very simple trait, `Generator`, that will return successive unique identifiers. Two
+//! implementations of this trait are provided which provide unique string and integer values respectively.
+//! 
+//! # Example
+//! 
+//! The following shows an example of the `StringGenerator` implementation.
+//! 
+//! ```rust,ignore
+//! use unique_id::Generator;
+//! use unique_id::string::StringGenerator;
+//! 
+//! let gen = StringGenerator::default();
+//! let mut last = gen.next_id();
+//! for _ in 1..100_000 {
+//!     let next = gen.next_id();
+//!     assert_ne!(last, next);
+//!     last = next;
+//! }
+//! ```
+//! 
 
-This crate provides a very simple trait, `Generator`, that will return successive unique identifiers. Two
-implementations of this trait are provided which provide unique string and integer values respectively.
-
-# Example
-
-The following shows an example of the `StringGenerator` implementation.
-
-```rust,ignore
-use unique_id::Generator;
-use unique_id::string::StringGenerator;
-
-let gen = StringGenerator::default();
-let mut last = gen.next_id();
-for _ in 1..100_000 {
-    let next = gen.next_id();
-    assert_ne!(last, next);
-    last = next;
-}
-
-*/
-
-#![warn(
-// ---------- Stylistic
-future_incompatible,
-nonstandard_style,
-rust_2018_idioms,
-trivial_casts,
-trivial_numeric_casts,
-// ---------- Public
-missing_debug_implementations,
-missing_docs,
-unreachable_pub,
-// ---------- Unsafe
-unsafe_code,
-// ---------- Unused
-unused_extern_crates,
-unused_import_braces,
-unused_qualifications,
-unused_results,
-)]
-
-use std::str::FromStr;
+use core::str::FromStr;
 
 // ------------------------------------------------------------------------------------------------
 // Public Types
