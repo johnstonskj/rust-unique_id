@@ -8,19 +8,19 @@ use unique_id::{Generator, GeneratorWithInvalid};
 
 #[test]
 fn test_random_uniqueness() {
-    let generator = RandomGenerator::default();
+    let generator = RandomGenerator;
     test_generator(generator, Some(RandomGenerator::invalid_id()), "random");
 }
 
 #[test]
 fn test_sequence_uniqueness() {
-    let generator = SequenceGenerator::default();
+    let generator = SequenceGenerator;
     test_generator(generator, Some(SequenceGenerator::invalid_id()), "sequence");
 }
 
 #[test]
 fn test_string_uniqueness() {
-    let generator = StringGenerator::default();
+    let generator = StringGenerator;
     test_generator(generator, Some(StringGenerator::invalid_id()), "string");
 }
 

@@ -11,8 +11,8 @@ crate.
 use unique_id::{Generator, GeneratorWithInvalid};
 use unique_id::random::RandomGenerator;
 
-let gen = RandomGenerator::default();
-let id = gen.next_id();
+let generator = RandomGenerator::default();
+let id = generator.next_id();
 assert_ne!(id, RandomGenerator::invalid_id())
 ```
 */

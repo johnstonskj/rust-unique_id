@@ -39,10 +39,10 @@ The following shows an example of the `StringGenerator` implementation.
 use unique_id::Generator;
 use unique_id::string::StringGenerator;
 
-let gen = StringGenerator::default();
-let mut last = gen.next_id();
+let generator = StringGenerator::default();
+let mut last = generator.next_id();
 for _ in 1..100_000 {
-    let next = gen.next_id();
+    let next = generator.next_id();
     assert_ne!(last, next);
     last = next;
 }

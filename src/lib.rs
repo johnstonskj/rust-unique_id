@@ -1,26 +1,26 @@
-//! 
+//!
 //! A trait and implementations for unique ID generators.
-//! 
+//!
 //! This crate provides a very simple trait, `Generator`, that will return successive unique identifiers. Two
 //! implementations of this trait are provided which provide unique string and integer values respectively.
-//! 
+//!
 //! # Example
-//! 
+//!
 //! The following shows an example of the `StringGenerator` implementation.
-//! 
+//!
 //! ```rust,ignore
 //! use unique_id::Generator;
 //! use unique_id::string::StringGenerator;
-//! 
-//! let gen = StringGenerator::default();
-//! let mut last = gen.next_id();
+//!
+//! let generator = StringGenerator::default();
+//! let mut last = generator.next_id();
 //! for _ in 1..100_000 {
-//!     let next = gen.next_id();
+//!     let next = generator.next_id();
 //!     assert_ne!(last, next);
 //!     last = next;
 //! }
 //! ```
-//! 
+//!
 
 use core::str::FromStr;
 

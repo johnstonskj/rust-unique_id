@@ -12,14 +12,12 @@ the counter with a specific value.
 use unique_id::Generator;
 use unique_id::sequence::SequenceGenerator;
 
-let gen = SequenceGenerator::default();
-let id = gen.next_id();
+let generator = SequenceGenerator::default();
+let id = generator.next_id();
 */
 
 use crate::{Generator, GeneratorFromSeed, GeneratorFromStr, GeneratorWithInvalid};
-use core::sync::{
-    atomic::{AtomicI64, Ordering},
-};
+use core::sync::atomic::{AtomicI64, Ordering};
 use std::sync::LazyLock;
 
 // ------------------------------------------------------------------------------------------------
@@ -53,7 +51,7 @@ struct SequenceInner {
 // Implementations
 // ------------------------------------------------------------------------------------------------
 
-static GENERATOR: LazyLock<SequenceInner> = LazyLock::new(|| SequenceInner::default());
+static GENERATOR: LazyLock<SequenceInner> = LazyLock::new(SequenceInner::default);
 
 impl Generator<i64> for SequenceGenerator {
     fn next_id(&self) -> i64 {
@@ -80,7 +78,7 @@ impl GeneratorFromSeed<i64> for SequenceGenerator {
     fn new(seed: i64) -> Self {
         assert!(seed >= 0);
         GENERATOR.value.store(seed, Ordering::Relaxed);
-        Self::default()
+        Self
     }
 }
 
