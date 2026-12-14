@@ -65,3 +65,7 @@ broken_intra_doc_links = "warn"
 
 [lints.clippy]
 all = "warn"
+
+[[test]]
+name = "unique"
+required-features = ["random", "sequence", "string"]

@@ -10,8 +10,8 @@ values. This implementation depends upon the [blob_uuid](https://crates.io/crate
 use unique_id::{Generator, GeneratorWithInvalid};
 use unique_id::string::StringGenerator;
 
-let gen = StringGenerator::default();
-let id = gen.next_id();
+let generator = StringGenerator::default();
+let id = generator.next_id();
 assert_ne!(id, StringGenerator::invalid_id())
 ```
 */
